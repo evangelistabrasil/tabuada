@@ -1,4 +1,4 @@
-package com.exemplo.tabuada;
+package com.evangelistapsilva.tabuada;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,15 +12,15 @@ public class TabuadaGerador {
 
     public static String getRotuloOperacao(int operacao) {
         if (operacao == ADICAO) {
-            return "Adicao (+)";
+            return "Adição (+)";
         } else if (operacao == SUBTRACAO) {
-            return "Subtracao (-)";
+            return "Subtração (-)";
         } else if (operacao == MULTIPLICACAO) {
-            return "Multiplicacao (x)";
+            return "Multiplicação (x)";
         } else if (operacao == DIVISAO) {
-            return "Divisao (/)";
+            return "Divisão (/)";
         }
-        return "Multiplicacao (x)";
+        return "Multiplicação (x)";
     }
 
     public static List<String> gerarLinhas(int base, int limite, int operacao) {

@@ -1,4 +1,4 @@
-package com.exemplo.tabuada;
+package com.evangelistapsilva.tabuada;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -116,19 +116,19 @@ public class TutorIA {
             return "Dica IA: some " + q.base + " repetido " + q.multiplicador + " vezes.";
         } else if (q.operacao == TabuadaGerador.DIVISAO) {
             if (q.base == 0) {
-                return "Dica IA: zero dividido por qualquer numero diferente de zero e 0.";
+                return "Dica IA: zero dividido por qualquer número diferente de zero é 0.";
             }
-            return "Dica IA: qual numero vezes " + q.base + " da " + (q.base * q.multiplicador) + "?";
+            return "Dica IA: qual número vezes " + q.base + " dá " + (q.base * q.multiplicador) + "?";
         } else if (q.operacao == TabuadaGerador.SUBTRACAO) {
             return "Dica IA: quanto falta para sair de " + q.base + " e chegar em " + (q.base + q.multiplicador - 1) + "?";
         } else {
-            return "Dica IA: complete ate a dezena mais proxima e some o restante.";
+            return "Dica IA: complete até a dezena mais próxima e some o restante.";
         }
     }
 
     public String gerarDiagnostico() {
         if (totalRespondidas == 0) {
-            return "IA Pronta: responda no quiz para eu mapear seus pontos fortes e onde voce erra mais.";
+            return "IA Pronta: responda no quiz para eu mapear seus pontos fortes e onde você erra mais.";
         }
 
         int taxa = (acertos * 100) / totalRespondidas;
@@ -150,7 +150,7 @@ public class TutorIA {
                 return resumo;
             }
         }
-        resumo += "Ritmo consistente ate agora!";
+        resumo += "Ritmo consistente até agora!";
         return resumo;
     }
 }

@@ -1,9 +1,11 @@
-package com.exemplo.tabuada;
+package com.evangelistapsilva.tabuada;
 
 import android.app.Activity;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.View;
+import android.view.WindowInsets;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
 import android.widget.ArrayAdapter;
@@ -48,6 +50,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        ajustarBordas();
 
         rootContainer = findViewById(R.id.rootContainer);
         cardResultado = findViewById(R.id.cardResultado);
@@ -82,6 +85,25 @@ public class MainActivity extends Activity implements View.OnClickListener {
         atualizarTabuada(true);
         prepararNovaQuestaoIA();
         txtDiagnosticoIA.setText(tutorIA.gerarDiagnostico());
+    }
+
+    // Android 15+ desenha o app por baixo das barras do sistema: afasta o conteúdo delas.
+    private void ajustarBordas() {
+        getWindow().getDecorView().setBackgroundColor(0xFF0B0F17);
+        View conteudo = findViewById(android.R.id.content);
+        conteudo.setOnApplyWindowInsetsListener((v, insets) -> {
+            int esq, topo, dir, baixo;
+            if (Build.VERSION.SDK_INT >= 30) {
+                android.graphics.Insets b = insets.getInsets(WindowInsets.Type.systemBars()
+                        | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+                esq = b.left; topo = b.top; dir = b.right; baixo = b.bottom;
+            } else {
+                esq = insets.getSystemWindowInsetLeft(); topo = insets.getSystemWindowInsetTop();
+                dir = insets.getSystemWindowInsetRight(); baixo = insets.getSystemWindowInsetBottom();
+            }
+            v.setPadding(esq, topo, dir, baixo);
+            return insets;
+        });
     }
 
     private void configurarSpinner() {
@@ -207,7 +229,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
         }
         String respTexto = editRespostaIA.getText().toString().trim();
         if (TextUtils.isEmpty(respTexto)) {
-            Toast.makeText(this, "Digite um numero para responder.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Digite um número para responder.", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -215,7 +237,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
         try {
             resposta = Integer.parseInt(respTexto);
         } catch (NumberFormatException e) {
-            Toast.makeText(this, "Digite um numero inteiro valido.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Digite um número inteiro válido.", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -230,7 +252,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
         String limiteTexto = editLimite.getText().toString().trim();
 
         if (TextUtils.isEmpty(baseTexto)) {
-            Toast.makeText(this, "Informe um numero base.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Informe um número base.", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -243,7 +265,7 @@ public class MainActivity extends Activity implements View.OnClickListener {
                 limite = Integer.parseInt(limiteTexto);
             }
         } catch (NumberFormatException e) {
-            Toast.makeText(this, "Digite apenas numeros inteiros validos.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Digite apenas números inteiros válidos.", Toast.LENGTH_SHORT).show();
             return;
         }
 

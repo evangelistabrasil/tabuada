@@ -1,0 +1,74 @@
+# Compila a Tabuada para Android.
+#  - push na main: gera o APK e o .aab (ficam em Actions › Artifacts)
+#  - tag v*: também publica uma Release com o APK
+# Baixar o .aab da Play Store:  gh run download -R evangelistabrasil/tabuada -n loja-android -D ~/tabuada-loja
+name: Construir Tabuada
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    env:
+      KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+      KEYSTORE_SENHA: ${{ secrets.KEYSTORE_SENHA }}
+      VERSAO_CODIGO: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: "8.14.3"
+
+      - name: Número da versão
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then V="${GITHUB_REF_NAME#v}"; else V="1.0.${{ github.run_number }}"; fi
+          echo "VERSAO_NOME=$V" >> "$GITHUB_ENV"
+          echo "Versão $V (código ${{ github.run_number }})"
+
+      - name: Compilar e assinar
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/chave.jks"
+            export KEYSTORE_ARQUIVO="$RUNNER_TEMP/chave.jks"
+            gradle --no-daemon assembleRelease bundleRelease
+            cp app/build/outputs/apk/release/app-release.apk Tabuada.apk
+            cp app/build/outputs/bundle/release/app-release.aab Tabuada-playstore.aab
+            rm -f "$KEYSTORE_ARQUIVO"
+            BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+            "$BT/apksigner" verify --print-certs Tabuada.apk | head -3
+          else
+            echo "::warning::Sem chave de assinatura (segredos KEYSTORE_B64/KEYSTORE_SENHA): gerando só um APK de teste (debug)."
+            gradle --no-daemon assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk Tabuada.apk
+          fi
+          ls -la Tabuada*
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: app-android
+          path: Tabuada.apk
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: loja-android
+          path: Tabuada-playstore.aab
+          if-no-files-found: ignore
+
+      - name: Release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "$GITHUB_REF_NAME" Tabuada.apk --title "Tabuada $GITHUB_REF_NAME" --notes "Instale o Tabuada.apk no Android." || gh release upload "$GITHUB_REF_NAME" Tabuada.apk --clobber

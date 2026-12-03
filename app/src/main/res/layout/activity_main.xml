@@ -31,7 +31,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Operacao, base, limite e treino adaptativo"
+                android:text="Operação, base, limite e treino adaptativo"
                 android:textColor="#94A3B8"
                 android:textSize="13sp" />
 
@@ -109,7 +109,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Numero base"
+                        android:text="Número base"
                         android:textColor="#CBD5E1"
                         android:textSize="13sp" />
 
@@ -139,7 +139,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Ate quanto"
+                        android:text="Até quanto"
                         android:textColor="#CBD5E1"
                         android:textSize="13sp" />
 
@@ -173,7 +173,7 @@
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
                     android:background="@drawable/btn_secondary_bg"
-                    android:text="Ate 10"
+                    android:text="Até 10"
                     android:textColor="#CBD5E1"
                     android:textSize="13sp" />
 
@@ -184,7 +184,7 @@
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
                     android:background="@drawable/btn_secondary_bg"
-                    android:text="Ate 12"
+                    android:text="Até 12"
                     android:textColor="#CBD5E1"
                     android:textSize="13sp" />
 
@@ -194,7 +194,7 @@
                     android:layout_height="38dp"
                     android:layout_weight="1"
                     android:background="@drawable/btn_secondary_bg"
-                    android:text="Ate 20"
+                    android:text="Até 20"
                     android:textColor="#CBD5E1"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -212,7 +212,7 @@
                     android:layout_marginEnd="8dp"
                     android:layout_weight="3"
                     android:background="@drawable/btn_primary_bg"
-                    android:text="Gerar Tabuada"
+                    android:text="Gerar tabuada"
                     android:textColor="#FFFFFF"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -240,7 +240,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Tutor IA Adaptativo"
+                android:text="Tutor IA adaptativo"
                 android:textColor="#34D399"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -320,7 +320,7 @@
                     android:layout_height="38dp"
                     android:layout_weight="1"
                     android:background="@drawable/btn_secondary_bg"
-                    android:text="Nova Questao"
+                    android:text="Nova questão"
                     android:textColor="#E2E8F0"
                     android:textSize="13sp" />
             </LinearLayout>
